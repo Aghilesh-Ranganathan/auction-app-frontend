@@ -6,8 +6,9 @@ Cross-platform client for an online auction marketplace, built with **Expo SDK 5
 Shoppers browse live auctions, place bids and get outbid alerts. Administrators manage products, auctions, users and
 categories from a built-in admin console.
 
-> This repository contains the frontend only. It talks to a separate REST backend (Node/Express + PostgreSQL), which
-> lives in its own repository. You need that backend running to use the app.
+> This repository contains the frontend only. It talks to a separate REST backend (Node/Express + PostgreSQL):
+> **[auction-app-backend](https://github.com/Aghilesh-Ranganathan/auction-app-backend)**. You need that backend
+> running to use the app.
 
 ## Features
 
