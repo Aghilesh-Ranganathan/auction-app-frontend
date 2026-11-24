@@ -5,7 +5,8 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { browseApi, type AuctionFilters } from '@/api/endpoints';
 import { qk } from '@/api/keys';
 import { usePagedList } from '@/api/paging';
-import { CONDITIONS, type Auction, type Condition, type SortBy } from '@/api/types';
+import type { Auction, Condition, SortBy } from '@/api/types';
+import { useConditions } from '@/api/hooks';
 import { AuctionCard } from '@/components/auction-card';
 import { PagedList } from '@/components/list';
 import { Segmented } from '@/components/ui/segmented';
@@ -14,7 +15,6 @@ import { EmptyView } from '@/components/ui/states';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useDebounced } from '@/hooks/use-debounced';
 import { useTheme } from '@/hooks/use-theme';
-import { CONDITION_LABEL } from '@/lib/labels';
 
 type StatusFilter = NonNullable<AuctionFilters['status']>;
 
@@ -28,10 +28,6 @@ const SORT: { value: SortBy; label: string }[] = [
   { value: 'newest', label: 'Newest' },
   { value: 'highestBid', label: 'Highest bid' },
 ];
-const CONDITION_OPTIONS: { value: Condition | 'ANY'; label: string }[] = [
-  { value: 'ANY', label: 'Any condition' },
-  ...CONDITIONS.map((c) => ({ value: c, label: CONDITION_LABEL[c] })),
-];
 
 export default function AuctionsScreen() {
   const c = useTheme();
@@ -40,6 +36,11 @@ export default function AuctionsScreen() {
   const [sortBy, setSortBy] = useState<SortBy>('endingSoon');
   const [condition, setCondition] = useState<Condition | 'ANY'>('ANY');
   const term = useDebounced(search.trim());
+  const conditions = useConditions();
+  const conditionOptions: { value: Condition | 'ANY'; label: string }[] = [
+    { value: 'ANY', label: 'Any condition' },
+    ...(conditions.data ?? []).map((c) => ({ value: c.code, label: c.name })),
+  ];
 
   const filters: AuctionFilters = { search: term || undefined, status, sortBy, condition: condition === 'ANY' ? [] : [condition] };
   const list = usePagedList<Auction>(qk.auctions(filters), (page) => browseApi.auctions(filters, page));
@@ -73,7 +74,7 @@ export default function AuctionsScreen() {
             <SelectMenu
               label="Condition"
               icon="options-outline"
-              options={CONDITION_OPTIONS}
+              options={conditionOptions}
               value={condition}
               onChange={setCondition}
               active={condition !== 'ANY'}

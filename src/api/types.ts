@@ -3,13 +3,13 @@
 export type Money = string;
 export type Role = 'USER' | 'ADMIN';
 export type UserStatus = 'ACTIVE' | 'BLOCKED';
-export type Condition = 'NEW' | 'LIKE_NEW' | 'GOOD' | 'FAIR' | 'POOR';
+/** Condition code, e.g. "LIKE_NEW". Admins can add conditions, so this is open-ended; labels come from GET /conditions. */
+export type Condition = string;
 export type AuctionStatus = 'SCHEDULED' | 'ACTIVE' | 'COMPLETED' | 'NO_BIDS' | 'RESERVE_NOT_MET' | 'CANCELLED';
 export type ProductStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 export type SortBy = 'endingSoon' | 'newest' | 'highestBid';
 export type NotificationType = 'OUTBID' | 'AUCTION_WON' | 'AUCTION_LOST' | 'AUCTION_CANCELLED';
 
-export const CONDITIONS: Condition[] = ['NEW', 'LIKE_NEW', 'GOOD', 'FAIR', 'POOR'];
 
 export interface PageMeta {
   page: number;
@@ -129,6 +129,19 @@ export interface AppNotification {
 }
 
 // ---- Admin ----
+
+export interface ConditionOption {
+  code: Condition;
+  name: string;
+  description: string | null;
+}
+
+export interface AdminCondition extends ConditionOption {
+  id: string;
+  sortOrder: number;
+  isActive: boolean;
+  productCount?: number;
+}
 
 export interface AdminCategory extends Category {
   isActive: boolean;

@@ -17,6 +17,7 @@ const NAV: { href: string; label: string; icon: IconName; match: (p: string) => 
   { href: '/admin/products', label: 'Products', icon: 'cube-outline', match: (p) => p.startsWith('/admin/product') && p !== '/admin/product/new' },
   { href: '/admin/users', label: 'Users', icon: 'people-outline', match: (p) => p.startsWith('/admin/user') },
   { href: '/admin/categories', label: 'Categories', icon: 'grid-outline', match: (p) => p.startsWith('/admin/categories') },
+  { href: '/admin/conditions', label: 'Conditions', icon: 'ribbon-outline', match: (p) => p.startsWith('/admin/conditions') },
 ];
 
 export default function AdminLayout() {
@@ -48,6 +49,7 @@ export default function AdminLayout() {
       <Stack.Screen name="users" options={{ title: 'Users' }} />
       <Stack.Screen name="user/[id]" options={{ title: 'User' }} />
       <Stack.Screen name="categories" options={{ title: 'Categories' }} />
+      <Stack.Screen name="conditions" options={{ title: 'Conditions' }} />
     </Stack>
   );
 

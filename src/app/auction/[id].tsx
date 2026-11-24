@@ -3,6 +3,7 @@ import { Link, Stack, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { browseApi } from '@/api/endpoints';
+import { useConditionLabel } from '@/api/hooks';
 import { qk } from '@/api/keys';
 import { usePagedList } from '@/api/paging';
 import type { AuctionDetail, PublicBid } from '@/api/types';
@@ -18,7 +19,6 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { BidPanel } from '@/features/bid-panel';
 import { useTheme } from '@/hooks/use-theme';
 import { AUCTION_POLL_MS } from '@/lib/config';
-import { CONDITION_LABEL } from '@/lib/labels';
 import { formatMoney } from '@/lib/money';
 import { timeAgo, useCountdown } from '@/lib/time';
 
@@ -28,6 +28,7 @@ export default function AuctionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const c = useTheme();
   const focused = useIsFocused();
+  const conditionLabel = useConditionLabel();
 
   const q = useQuery({
     queryKey: qk.auction(id),
@@ -67,7 +68,7 @@ export default function AuctionScreen() {
 
           <Card>
             <Text variant="heading">Details</Text>
-            <InfoRow label="Condition" value={CONDITION_LABEL[a.product.condition]} />
+            <InfoRow label="Condition" value={conditionLabel(a.product.condition)} />
             <InfoRow label="Starting price" value={formatMoney(a.startingPrice, a.currency)} />
             <InfoRow label="Bid increment" value={formatMoney(a.minimumIncrement, a.currency)} />
             <Text style={{ marginTop: Spacing.sm }}>{a.product.description}</Text>

@@ -38,6 +38,7 @@ export default function AdminDashboard() {
     { label: 'Products', hint: 'Edit and publish listings', icon: 'cube-outline', href: '/admin/products' },
     { label: 'Users', hint: 'Review bidders and block accounts', icon: 'people-outline', href: '/admin/users' },
     { label: 'Categories', hint: 'Organise the catalogue', icon: 'grid-outline', href: '/admin/categories' },
+    { label: 'Conditions', hint: 'Add or hide product conditions', icon: 'ribbon-outline', href: '/admin/conditions' },
   ];
 
   return (

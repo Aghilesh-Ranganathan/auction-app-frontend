@@ -3,6 +3,7 @@ import type {
   AdminAuction,
   AdminBid,
   AdminCategory,
+  AdminCondition,
   AdminProduct,
   AdminUser,
   AdminUserDetail,
@@ -12,6 +13,7 @@ import type {
   AuctionResult,
   AuctionStatus,
   Category,
+  ConditionOption,
   CategoryWithAuctions,
   Condition,
   DashboardSummary,
@@ -60,6 +62,7 @@ export interface AuctionFilters {
 
 export const browseApi = {
   categories: () => get<Category[]>('/categories'),
+  conditions: () => get<ConditionOption[]>('/conditions'),
 
   async category(slug: string, page: number, sortBy: SortBy) {
     const res = await request<CategoryWithAuctions>(`/categories/${encodeURIComponent(slug)}`, {
@@ -122,6 +125,10 @@ export const adminApi = {
   categories: () => get<AdminCategory[]>('/admin/categories'),
   createCategory: (body: { name: string; description?: string }) => post<AdminCategory>('/admin/categories', body),
   setCategoryActive: (id: string, isActive: boolean) => patch<AdminCategory>(`/admin/categories/${id}/status`, { isActive }),
+  conditions: () => get<AdminCondition[]>('/admin/conditions'),
+  createCondition: (body: { name: string; description?: string }) => post<AdminCondition>('/admin/conditions', body),
+  updateCondition: (id: string, body: { name?: string; description?: string }) => patch<AdminCondition>(`/admin/conditions/${id}`, body),
+  setConditionActive: (id: string, isActive: boolean) => patch<AdminCondition>(`/admin/conditions/${id}/status`, { isActive }),
 
   products: (q: { status?: ProductStatus; search?: string }, page: number) =>
     getPage<AdminProduct>('/admin/products', { ...q, page, limit: PAGE_SIZE }),

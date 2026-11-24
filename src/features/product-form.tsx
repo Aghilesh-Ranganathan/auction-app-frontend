@@ -5,14 +5,13 @@ import { View } from 'react-native';
 import { ApiError } from '@/api/client';
 import { adminApi } from '@/api/endpoints';
 import { qk } from '@/api/keys';
-import { CONDITIONS, type AdminProduct, type Condition, type ProductInput } from '@/api/types';
+import type { AdminProduct, Condition, ProductInput } from '@/api/types';
 import { Button } from '@/components/ui/button';
 import { ChipGroup } from '@/components/ui/chips';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { Spacing } from '@/constants/theme';
 import { errorMessage } from '@/lib/errors';
-import { CONDITION_LABEL } from '@/lib/labels';
 import { toMoneyString, toPaise } from '@/lib/money';
 
 type Values = {
@@ -50,6 +49,7 @@ export function ProductForm({
 }) {
   const locked = !!product && product.status !== 'DRAFT';
   const categories = useQuery({ queryKey: qk.admin.categories, queryFn: adminApi.categories });
+  const conditions = useQuery({ queryKey: qk.admin.conditions, queryFn: adminApi.conditions });
   const [v, setV] = useState<Values>(() => fromProduct(product));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string>();
@@ -111,6 +111,10 @@ export function ProductForm({
     }
   }
 
+  const conditionOptions = (conditions.data ?? [])
+    .filter((c) => c.isActive || c.code === v.condition)
+    .map((c) => ({ value: c.code, label: c.name }));
+
   const categoryOptions = (categories.data ?? [])
     .filter((c) => c.isActive || c.id === v.categoryId)
     .map((c) => ({ value: c.id, label: c.name }));
@@ -128,7 +132,7 @@ export function ProductForm({
       <View style={{ gap: Spacing.xs, marginHorizontal: -Spacing.lg }}>
         <Text variant="label" style={{ marginHorizontal: Spacing.lg }}>Condition</Text>
         <ChipGroup
-          options={CONDITIONS.map((c) => ({ value: c, label: CONDITION_LABEL[c] }))}
+          options={conditionOptions}
           value={v.condition}
           onChange={(c) => !locked && c && setV((cur) => ({ ...cur, condition: c }))}
         />
