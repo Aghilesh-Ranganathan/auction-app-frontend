@@ -105,7 +105,6 @@ function Account() {
       )}
 
       <Card style={{ padding: 0, gap: 0 }}>
-        {isAdmin ? <LinkRow icon="speedometer-outline" label="Dashboard" onPress={() => router.navigate('/admin')} /> : null}
         {!isAdmin ? <LinkRow icon="pricetags-outline" label="My bids" onPress={() => router.push('/activity')} /> : null}
         {!isAdmin ? <LinkRow icon="notifications-outline" label="Alerts" onPress={() => router.push('/notifications')} /> : null}
         <LinkRow

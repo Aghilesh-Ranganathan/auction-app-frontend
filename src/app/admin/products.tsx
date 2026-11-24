@@ -39,10 +39,7 @@ export default function AdminProducts() {
     <View style={{ flex: 1 }}>
       <Stack.Screen options={{ title: 'Products' }} />
       <Toolbar>
-        <View style={styles.searchRow}>
-          <SearchField placeholder="Search products" value={search} onChangeText={setSearch} style={{ flex: 1 }} />
-          <Button title="+ New product" size="sm" onPress={() => router.push('/admin/product/new')} style={{ minHeight: 44 }} />
-        </View>
+        <SearchField placeholder="Search products" value={search} onChangeText={setSearch} style={{ marginHorizontal: Spacing.lg }} />
         <ChipGroup options={STATUS} value={status} onChange={setStatus} allowNone />
       </Toolbar>
       <PagedList
@@ -88,7 +85,6 @@ export default function AdminProducts() {
 }
 
 const styles = StyleSheet.create({
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingHorizontal: Spacing.lg },
   thumb: { width: 52, height: 52, borderRadius: Radius.md },
   badges: { alignItems: 'flex-end', gap: 4 },
   count: { marginBottom: Spacing.sm, fontWeight: '600' },
