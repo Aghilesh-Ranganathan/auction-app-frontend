@@ -8,7 +8,7 @@ import { usePagedList } from '@/api/paging';
 import type { Auction, SortBy } from '@/api/types';
 import { AuctionCard } from '@/components/auction-card';
 import { PagedList } from '@/components/list';
-import { Chip } from '@/components/ui/chips';
+import { SelectMenu } from '@/components/ui/select-menu';
 import { EmptyView } from '@/components/ui/states';
 import { Text } from '@/components/ui/text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -36,12 +36,7 @@ export default function CategoryScreen() {
       <Stack.Screen options={{ title }} />
       <View style={[styles.toolbar, { backgroundColor: c.surface, borderColor: c.border }]}>
         <View style={styles.row}>
-          <Text variant="caption" tone="textSecondary" style={styles.label}>
-            Sort
-          </Text>
-          {SORT.map((o) => (
-            <Chip key={o.value} label={o.label} selected={sortBy === o.value} onPress={() => setSortBy(o.value)} />
-          ))}
+          <SelectMenu label="Sort by" icon="swap-vertical" options={SORT} value={sortBy} onChange={setSortBy} />
           {list.total > 0 ? (
             <Text variant="caption" tone="textSecondary" style={styles.count}>
               {list.total} live {list.total === 1 ? 'auction' : 'auctions'}
@@ -71,6 +66,5 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
   },
-  label: { fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6, fontSize: 11 },
   count: { marginLeft: 'auto' },
 });

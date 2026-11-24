@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { browseApi, type AuctionFilters } from '@/api/endpoints';
 import { qk } from '@/api/keys';
@@ -8,10 +8,9 @@ import { usePagedList } from '@/api/paging';
 import { CONDITIONS, type Auction, type Condition, type SortBy } from '@/api/types';
 import { AuctionCard } from '@/components/auction-card';
 import { PagedList } from '@/components/list';
-import { Chip } from '@/components/ui/chips';
 import { Segmented } from '@/components/ui/segmented';
+import { SelectMenu } from '@/components/ui/select-menu';
 import { EmptyView } from '@/components/ui/states';
-import { Text } from '@/components/ui/text';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useDebounced } from '@/hooks/use-debounced';
 import { useTheme } from '@/hooks/use-theme';
@@ -29,20 +28,21 @@ const SORT: { value: SortBy; label: string }[] = [
   { value: 'newest', label: 'Newest' },
   { value: 'highestBid', label: 'Highest bid' },
 ];
+const CONDITION_OPTIONS: { value: Condition | 'ANY'; label: string }[] = [
+  { value: 'ANY', label: 'Any condition' },
+  ...CONDITIONS.map((c) => ({ value: c, label: CONDITION_LABEL[c] })),
+];
 
 export default function AuctionsScreen() {
   const c = useTheme();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<StatusFilter>('ACTIVE');
   const [sortBy, setSortBy] = useState<SortBy>('endingSoon');
-  const [conditions, setConditions] = useState<Condition[]>([]);
+  const [condition, setCondition] = useState<Condition | 'ANY'>('ANY');
   const term = useDebounced(search.trim());
 
-  const filters: AuctionFilters = { search: term || undefined, status, sortBy, condition: conditions };
+  const filters: AuctionFilters = { search: term || undefined, status, sortBy, condition: condition === 'ANY' ? [] : [condition] };
   const list = usePagedList<Auction>(qk.auctions(filters), (page) => browseApi.auctions(filters, page));
-
-  const toggleCondition = (v: Condition) =>
-    setConditions((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
 
   return (
     <View style={{ flex: 1 }}>
@@ -67,23 +67,19 @@ export default function AuctionsScreen() {
           </View>
 
           <Segmented options={STATUS} value={status} onChange={setStatus} />
-        </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={styles.chips}>
-          <Text variant="caption" tone="textSecondary" style={styles.groupLabel}>
-            Sort
-          </Text>
-          {SORT.map((o) => (
-            <Chip key={o.value} label={o.label} selected={sortBy === o.value} onPress={() => setSortBy(o.value)} />
-          ))}
-          <View style={[styles.sep, { backgroundColor: c.border }]} />
-          <Text variant="caption" tone="textSecondary" style={styles.groupLabel}>
-            Condition
-          </Text>
-          {CONDITIONS.map((cond) => (
-            <Chip key={cond} label={CONDITION_LABEL[cond]} selected={conditions.includes(cond)} onPress={() => toggleCondition(cond)} />
-          ))}
-        </ScrollView>
+          <View style={styles.filters}>
+            <SelectMenu label="Sort by" icon="swap-vertical" options={SORT} value={sortBy} onChange={setSortBy} />
+            <SelectMenu
+              label="Condition"
+              icon="options-outline"
+              options={CONDITION_OPTIONS}
+              value={condition}
+              onChange={setCondition}
+              active={condition !== 'ANY'}
+            />
+          </View>
+        </View>
       </View>
       <PagedList
         query={list}
@@ -109,7 +105,5 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   searchInput: { flex: 1, fontSize: 15, height: '100%', outlineStyle: 'none' } as object,
-  chips: { gap: Spacing.sm, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.xs, alignItems: 'center', flexGrow: 1, justifyContent: 'center' },
-  groupLabel: { fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6, fontSize: 11 },
-  sep: { width: 1, height: 20, marginHorizontal: Spacing.xs },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, paddingHorizontal: Spacing.lg },
 });

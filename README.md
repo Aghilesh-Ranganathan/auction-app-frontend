@@ -114,7 +114,7 @@ Go, so no custom dev build is needed. For store builds use `npx eas-cli@latest b
 ```
 src/
   app/                       routes: every file is a screen
-    (tabs)/                  Auctions · Categories · My bids · Alerts
+    (tabs)/                  Home · Categories · My bids · Alerts
     (auth)/                  login, register (modal, only while signed out)
     account.tsx              profile and sign-out (opened from the avatar menu)
     auction/[id].tsx         auction detail, countdown, bid form, bid history

@@ -41,7 +41,7 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: TAB_BAR_HEIGHT + insets.bottom },
         tabBarBadgeStyle: { backgroundColor: c.danger, fontSize: 11, fontWeight: '700' },
       }}>
-      <Tabs.Screen name="index" options={{ title: 'Auctions', tabBarIcon: icon('hammer-outline', 'hammer') }} />
+      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home-outline', 'home') }} />
       <Tabs.Screen name="categories" options={{ title: 'Categories', tabBarIcon: icon('grid-outline', 'grid') }} />
       {/* Admins cannot bid, so they get no "My bids" tab. */}
       <Tabs.Screen
