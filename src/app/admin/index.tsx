@@ -6,7 +6,6 @@ import { adminApi } from '@/api/endpoints';
 import { qk } from '@/api/keys';
 import { AdminMaxWidth, EmptyRow, IconBadge, ListRow, PageIntro, Section, StatCard, useIsWide, type Tone } from '@/components/admin/ui';
 import { Avatar } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import { ErrorView, LoadingView } from '@/components/ui/states';
 import { Text } from '@/components/ui/text';
 import { Spacing } from '@/constants/theme';
@@ -35,7 +34,8 @@ export default function AdminDashboard() {
 
   const manage: { label: string; hint: string; icon: IconName; href: string }[] = [
     { label: 'Auctions', hint: 'Monitor, inspect and cancel auctions', icon: 'hammer-outline', href: '/admin/auctions' },
-    { label: 'Products', hint: 'Create, edit and publish listings', icon: 'cube-outline', href: '/admin/products' },
+    { label: 'New product', hint: 'Create a draft listing to auction', icon: 'add-circle-outline', href: '/admin/product/new' },
+    { label: 'Products', hint: 'Edit and publish listings', icon: 'cube-outline', href: '/admin/products' },
     { label: 'Users', hint: 'Review bidders and block accounts', icon: 'people-outline', href: '/admin/users' },
     { label: 'Categories', hint: 'Organise the catalogue', icon: 'grid-outline', href: '/admin/categories' },
   ];
@@ -47,7 +47,6 @@ export default function AdminDashboard() {
       <PageIntro
         title="Overview"
         subtitle="A live snapshot of your marketplace. Refreshes every 30 seconds."
-        action={<Button title="+ New product" onPress={() => router.push('/admin/product/new')} />}
       />
 
       <View style={styles.grid}>

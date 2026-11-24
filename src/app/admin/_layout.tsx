@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePathname } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { AccountMenu } from '@/components/account-menu';
 import { useIsWide } from '@/components/admin/ui';
@@ -13,7 +13,8 @@ type IconName = React.ComponentProps<typeof Ionicons>['name'];
 const NAV: { href: string; label: string; icon: IconName; match: (p: string) => boolean }[] = [
   { href: '/admin', label: 'Dashboard', icon: 'speedometer-outline', match: (p) => p === '/admin' || p === '/admin/' },
   { href: '/admin/auctions', label: 'Auctions', icon: 'hammer-outline', match: (p) => p.startsWith('/admin/auction') },
-  { href: '/admin/products', label: 'Products', icon: 'cube-outline', match: (p) => p.startsWith('/admin/product') },
+  { href: '/admin/product/new', label: 'New product', icon: 'add-circle-outline', match: (p) => p === '/admin/product/new' },
+  { href: '/admin/products', label: 'Products', icon: 'cube-outline', match: (p) => p.startsWith('/admin/product') && p !== '/admin/product/new' },
   { href: '/admin/users', label: 'Users', icon: 'people-outline', match: (p) => p.startsWith('/admin/user') },
   { href: '/admin/categories', label: 'Categories', icon: 'grid-outline', match: (p) => p.startsWith('/admin/categories') },
 ];
@@ -29,23 +30,16 @@ export default function AdminLayout() {
         headerTitleStyle: { fontWeight: '700', color: c.text },
         headerStyle: { backgroundColor: c.surface },
         headerShadowVisible: true,
-        headerRight: () => <AccountMenu />,
+        // Native iOS/Android headers already inset their right item; the web header does not.
+        headerRight: () => (
+          <View style={{ marginRight: Platform.OS === 'web' ? Spacing.lg : 0 }}>
+            <AccountMenu />
+          </View>
+        ),
         contentStyle: { backgroundColor: c.background },
       }}>
-      <Stack.Screen
-        name="index"
-        options={{
-          title: 'Dashboard',
-          // Phones have no sidebar: give the console's first screen a way back to the marketplace.
-          headerLeft: wide
-            ? undefined
-            : () => (
-                <Pressable accessibilityLabel="Back to marketplace" hitSlop={8} onPress={() => router.navigate('/')} style={{ marginRight: Spacing.md }}>
-                  <Ionicons name="arrow-back" size={22} color={c.text} />
-                </Pressable>
-              ),
-        }}
-      />
+      {/* The dashboard is the admin's home screen, so it has no back button. */}
+      <Stack.Screen name="index" options={{ title: 'Dashboard', headerBackVisible: false }} />
       <Stack.Screen name="auctions" options={{ title: 'Auctions' }} />
       <Stack.Screen name="auction/[id]" options={{ title: 'Auction' }} />
       <Stack.Screen name="products" options={{ title: 'Products' }} />
@@ -80,7 +74,7 @@ function Sidebar() {
             Auction
           </Text>
           <Text variant="caption" tone="textSecondary">
-            Admin console
+            Administrator
           </Text>
         </View>
       </View>
@@ -96,7 +90,7 @@ function Sidebar() {
 
       <View style={{ flex: 1 }} />
       <View style={[styles.divider, { backgroundColor: c.border }]} />
-      <NavItem href="/" label="Back to marketplace" icon="storefront-outline" active={false} />
+      <NavItem href="/account" label="Account settings" icon="person-circle-outline" active={pathname === '/account'} />
     </View>
   );
 }

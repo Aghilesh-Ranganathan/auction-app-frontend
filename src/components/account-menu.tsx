@@ -72,7 +72,6 @@ export function AccountMenu() {
           </View>
           <View style={[styles.divider, { backgroundColor: c.border }]} />
           <MenuItem icon="person-outline" label="Account settings" onPress={() => go('/account')} />
-          {isAdmin ? <MenuItem icon="shield-checkmark-outline" label="Admin console" onPress={() => go('/admin')} /> : null}
           <View style={[styles.divider, { backgroundColor: c.border }]} />
           <MenuItem icon="log-out-outline" label="Sign out" danger onPress={signOut} />
         </View>

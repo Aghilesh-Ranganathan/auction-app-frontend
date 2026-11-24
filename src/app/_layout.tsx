@@ -31,18 +31,26 @@ function RootNavigator() {
 
   return (
     <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="auction/[id]" options={{ title: '' }} />
-      <Stack.Screen name="category/[slug]" options={{ title: '' }} />
-      <Stack.Screen name="account" options={{ title: 'Account' }} />
-
-      {/* Browsing is public; sign-in screens exist only while signed out (they close themselves on login). */}
-      <Stack.Protected guard={status === 'signedOut'}>
-        <Stack.Screen name="(auth)" options={{ headerShown: false, presentation: 'modal' }} />
+      {/*
+        Order matters: when a guarded screen becomes unavailable (or "/" is opened), Expo Router falls back to the
+        first available screen. Shoppers and guests land on the marketplace tabs; admins land on the dashboard.
+      */}
+      <Stack.Protected guard={!isAdmin}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="auction/[id]" options={{ title: '' }} />
+        <Stack.Screen name="category/[slug]" options={{ title: '' }} />
       </Stack.Protected>
 
+      {/* Admins only work in the console: no marketplace or bidding screens. */}
       <Stack.Protected guard={isAdmin}>
         <Stack.Screen name="admin" options={{ headerShown: false }} />
+      </Stack.Protected>
+
+      <Stack.Screen name="account" options={{ title: 'Account' }} />
+
+      {/* Sign-in screens exist only while signed out (they close themselves on login). */}
+      <Stack.Protected guard={status === 'signedOut'}>
+        <Stack.Screen name="(auth)" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>
   );
